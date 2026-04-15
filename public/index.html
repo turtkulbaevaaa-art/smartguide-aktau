@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartGuide</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f8fafc;
+}
+
+/* NAVBAR */
+.top-nav {
+  display: flex;
+  justify-content: space-around;
+  background: linear-gradient(135deg, #0ea5a4, #22c55e);
+  color: white;
+  padding: 15px;
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+}
+
+.top-nav div {
+  cursor: pointer;
+}
+
+/* PAGE */
+.page {
+  padding: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* HERO */
+.hero {
+  height: 160px;
+  border-radius: 20px;
+  background:
+    linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+    url("https://upload.wikimedia.org/wikipedia/commons/3/3d/Bozzhyra.jpg");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* PLACE */
+.place {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.place img {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* MAP */
+#mapBox {
+  height: 220px;
+  background: #ddd;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* INPUT */
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: none;
+  background: #0ea5a4;
+  color: white;
+}
+
+/* PROFILE */
+.profile {
+  text-align: center;
+}
+
+.avatar {
+  width: 70px;
+  height: 70px;
+  background: #0ea5a4;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  margin: auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="top-nav">
+  <div onclick="show('home')">Home</div>
+  <div onclick="show('map')">Map</div>
+  <div onclick="show('ai')">AI</div>
+  <div onclick="show('profile')">Profile</div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page">
+
+<div class="hero">
+  <h2>Маңғыстау</h2>
+  <p>Explore Mangystau with SmartGuide</p>
+</div>
+
+<div class="card place">
+  <img src="https://images.unsplash.com/photo-1605649487212-47bdab064df7">
+  <div>
+    <b>Bozzhyra</b><br>
+    Әлемге әйгілі табиғи орын
+  </div>
+</div>
+
+<div class="card place">
+  <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
+  <div>
+    <b>Sherkala</b><br>
+    Тарихи тау
+  </div>
+</div>
+
+</div>
+
+<!-- MAP -->
+<div id="map" class="page hidden">
+  <h2>Карта</h2>
+  <div id="mapBox">📍 Mangystau Map (demo)</div>
+</div>
+
+<!-- AI -->
+<div id="ai" class="page hidden">
+  <h2>AI гид</h2>
+
+  <input id="msg" placeholder="Сұрақ қой...">
+  <button onclick="send()">Жіберу</button>
+
+  <div id="chat"></div>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="page hidden">
+  <div class="card profile">
+    <div class="avatar">TA</div>
+    <h3>Aselya</h3>
+    <p>SmartGuide user</p>
+  </div>
+</div>
+
+<script>
+
+function show(page){
+  document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+  document.getElementById(page).classList.remove("hidden");
+}
+
+function send(){
+  let text = document.getElementById("msg").value;
+  chat.innerHTML += "<p><b>Сен:</b> "+text+"</p>";
+  chat.innerHTML += "<p><b>AI:</b> Бұл жер тарихи маңызды орын 👍</p>";
+}
+
+</script>
+
+</body>
+</html>

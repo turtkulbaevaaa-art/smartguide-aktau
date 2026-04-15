@@ -1,0 +1,131 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f8fafc;
+}
+
+/* HEADER */
+.top-nav {
+  display: flex;
+  justify-content: space-around;
+  background: linear-gradient(135deg, #0ea5a4, #22c55e);
+  color: white;
+  padding: 15px;
+  font-weight: 500;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.top-nav div {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.top-nav div:hover {
+  transform: scale(1.1);
+}
+
+/* PAGE */
+.page {
+  padding: 20px;
+}
+
+/* TITLE */
+h2 {
+  margin-bottom: 5px;
+}
+
+/* HERO BLOCK */
+.hero {
+  height: 160px;
+  border-radius: 20px;
+  background:
+    linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+    url("https://upload.wikimedia.org/wikipedia/commons/3/3d/Bozzhyra.jpg");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+/* CARDS */
+.card {
+  background: white;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* PLACE CARD */
+.place {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.place img {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* MAP */
+#mapBox {
+  height: 220px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+/* AI CHAT */
+#chat {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: none;
+  background: #0ea5a4;
+  color: white;
+  font-weight: bold;
+}
+
+/* PROFILE */
+.profile-card {
+  text-align: center;
+  padding: 20px;
+}
+
+.profile-avatar {
+  width: 70px;
+  height: 70px;
+  background: #0ea5a4;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  margin: auto;
+}
